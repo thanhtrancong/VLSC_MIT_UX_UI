@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 3: AI UX Writing & Global Context — AI-Driven UI Foundations</title>
+<style>
+  :root {
+    --ink:       #1a1a2e;
+    --mid:       #2d2d44;
+    --surface:   #f7f6f2;
+    --card:      #ffffff;
+    --accent-a:  #4f46e5; /* indigo */
+    --accent-b:  #0ea5e9; /* sky */
+    --accent-c:  #10b981; /* emerald */
+    --warn:      #f59e0b; /* amber */
+    --danger:    #ef4444; /* red */
+    --border:    #e5e3df;
+    --mono:      'Courier New', monospace;
+    --sans:      'Segoe UI', system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--surface);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #fff;
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(79,70,229,0.25) 0%, transparent 70%);
+  }
+  .cover-tag {
+    display: inline-block;
+    background: rgba(79,70,229,0.4);
+    border: 1px solid rgba(79,70,229,0.7);
+    color: #a5b4fc;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .cover h1 {
+    font-size: clamp(24px, 5vw, 44px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    max-width: 700px;
+  }
+  .cover h1 span { color: #818cf8; }
+  .cover-sub {
+    color: #94a3b8;
+    font-size: 15px;
+    margin-bottom: 32px;
+    max-width: 580px;
+  }
+  .cover-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #e2e8f0;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+  }
+  .pill strong { color: #a5b4fc; }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* ── SECTION DIVIDER ── */
+  .section-divider {
+    background: linear-gradient(90deg, var(--accent-a), var(--accent-b));
+    color: #fff;
+    padding: 18px 28px;
+    border-radius: 10px;
+    margin: 48px 0 32px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-divider .sd-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+  .section-divider h2 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+  .section-divider p {
+    font-size: 13px;
+    opacity: 0.85;
+    margin-top: 2px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .card-header h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+  }
+  .badge-indigo  { background: #eef2ff; color: #4338ca; }
+  .badge-sky     { background: #f0f9ff; color: #0369a1; }
+  .badge-emerald { background: #ecfdf5; color: #065f46; }
+  .badge-amber   { background: #fffbeb; color: #92400e; }
+  .badge-red     { background: #fef2f2; color: #991b1b; }
+
+  /* ── TIMELINE (Lesson Plan) ── */
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent-a), var(--accent-b), var(--accent-c));
+    border-radius: 2px;
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 28px;
+  }
+  .tl-dot {
+    position: absolute;
+    left: -26px;
+    top: 6px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--accent-a);
+    border: 3px solid var(--surface);
+    box-shadow: 0 0 0 2px var(--accent-a);
+  }
+  .tl-time {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent-a);
+    margin-bottom: 4px;
+  }
+  .tl-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .tl-body { color: #475569; font-size: 14px; }
+  .tl-body ul { padding-left: 18px; margin-top: 6px; }
+  .tl-body li { margin-bottom: 4px; }
+
+  /* ── ALERT BOXES ── */
+  .alert {
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .alert-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+  .alert-body strong { display: block; margin-bottom: 4px; font-size: 14px; }
+  .alert-body p, .alert-body li { font-size: 13px; color: inherit; }
+  .alert-body ul { padding-left: 16px; }
+
+  .alert-danger  { background: #fef2f2; border-left: 4px solid var(--danger);  color: #7f1d1d; }
+  .alert-warn    { background: #fffbeb; border-left: 4px solid var(--warn);    color: #78350f; }
+  .alert-info    { background: #eff6ff; border-left: 4px solid var(--accent-b); color: #1e3a5f; }
+  .alert-success { background: #ecfdf5; border-left: 4px solid var(--accent-c); color: #064e3b; }
+
+  /* ── CODE BLOCKS ── */
+  .code-block {
+    background: #0f172a;
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin: 14px 0;
+    overflow-x: auto;
+    position: relative;
+  }
+  .code-block .code-label {
+    position: absolute;
+    top: 10px; right: 14px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #64748b;
+    font-family: var(--mono);
+  }
+  .code-block pre {
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.7;
+    color: #e2e8f0;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .code-block .k { color: #818cf8; } /* keywords */
+  .code-block .s { color: #34d399; } /* strings */
+  .code-block .n { color: #fbbf24; } /* numbers */
+  .code-block .c { color: #64748b; font-style: italic; } /* comments */
+  .code-block .p { color: #f472b6; } /* prompt accent */
+
+  /* ── STEP BOXES ── */
+  .step-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 22px;
+    background: linear-gradient(90deg, #f8faff, #fff);
+    border-bottom: 1px solid var(--border);
+  }
+  .step-num {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--accent-a);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-header h4 { font-size: 15px; font-weight: 700; }
+  .step-header .step-est {
+    margin-left: auto;
+    font-size: 12px;
+    color: #64748b;
+    background: #f1f5f9;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .step-body { padding: 20px 22px; }
+  .step-body p { margin-bottom: 10px; font-size: 14px; color: #334155; }
+  .step-body ol, .step-body ul { padding-left: 20px; }
+  .step-body li { margin-bottom: 6px; font-size: 14px; color: #334155; }
+
+  /* ── CLICK INSTRUCTION ── */
+  .click-steps { list-style: none; padding: 0; counter-reset: click-counter; }
+  .click-steps li {
+    counter-increment: click-counter;
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #334155;
+    align-items: flex-start;
+  }
+  .click-steps li::before {
+    content: counter(click-counter);
+    background: var(--accent-b);
+    color: #fff;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ── PROMPT FORMULA ── */
+  .prompt-card {
+    background: #0f172a;
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin: 16px 0;
+  }
+  .prompt-card .prompt-title {
+    color: #818cf8;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: var(--mono);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .prompt-card .prompt-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(129,140,248,0.3);
+  }
+  .prompt-card pre {
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.75;
+    color: #e2e8f0;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* ── SCORING TABLE ── */
+  .score-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .score-table th {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 10px 16px;
+    text-align: left;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .score-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); }
+  .score-table tr:last-child td { border-bottom: none; }
+  .score-table tr.fatal { background: #fff5f5; }
+  .score-table tr.warn-row { background: #fffbeb; }
+  .score-table tr.good { background: #f0fdf4; }
+  .score-fatal { color: var(--danger); font-weight: 700; }
+  .score-warn  { color: #d97706; font-weight: 700; }
+  .score-good  { color: var(--accent-c); font-weight: 700; }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .compare-table th, .compare-table td { padding: 10px 14px; border: 1px solid var(--border); }
+  .compare-table th { background: #f8fafc; font-weight: 700; color: var(--ink); }
+  .compare-table td:first-child { font-weight: 600; color: var(--ink); }
+  .paid-col { background: #fef9c3; }
+  .free-col { background: #f0fdf4; }
+  .compare-table th.paid-col { background: #fef08a; }
+  .compare-table th.free-col { background: #86efac; }
+
+  /* ── JSON MINDSET DIAGRAM ── */
+  .json-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0;
+  }
+  @media (max-width: 600px) { .json-grid { grid-template-columns: 1fr; } }
+  .json-panel {
+    border-radius: 10px;
+    padding: 18px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+  }
+  .json-panel.bad  { background: #fef2f2; border: 1px solid #fca5a5; }
+  .json-panel.good { background: #f0fdf4; border: 1px solid #6ee7b7; }
+  .json-panel .panel-label {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .json-panel.bad  .panel-label { color: var(--danger); }
+  .json-panel.good .panel-label { color: var(--accent-c); }
+  .json-panel pre { white-space: pre-wrap; word-break: break-word; }
+
+  /* ── CHECKPOINT CARD ── */
+  .checkpoint {
+    background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 14px 0;
+  }
+  .checkpoint-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-a);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .checkpoint ul { padding-left: 16px; }
+  .checkpoint li { font-size: 13px; color: #1e3a5f; margin-bottom: 5px; }
+
+  /* ── TOOL CARD ── */
+  .tool-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .tool-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    background: #fff;
+  }
+  .tool-card .tool-name { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+  .tool-card .tool-url  { font-size: 12px; color: var(--accent-b); margin-bottom: 8px; }
+  .tool-card p { font-size: 13px; color: #475569; }
+
+  /* ── DIVIDER LINE ── */
+  hr.soft { border: none; border-top: 1px solid var(--border); margin: 30px 0; }
+
+  /* ── FOOTER ── */
+  .doc-footer {
+    background: var(--ink);
+    color: #94a3b8;
+    text-align: center;
+    padding: 24px;
+    font-size: 13px;
+    margin-top: 60px;
+  }
+  .doc-footer a { color: #818cf8; }
+
+  /* ── INLINE CODE ── */
+  code {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: #6366f1;
+  }
+
+  /* ── TOC ── */
+  .toc { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 22px 28px; margin: 28px 0; }
+  .toc h4 { font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: #64748b; margin-bottom: 12px; }
+  .toc ol { padding-left: 20px; }
+  .toc li { font-size: 14px; margin-bottom: 6px; color: var(--accent-a); }
+  .toc li a { color: inherit; text-decoration: none; }
+  .toc li a:hover { text-decoration: underline; }
+  .toc .toc-section { font-weight: 700; color: var(--ink); margin-top: 8px; }
+
+  /* ── HOMEWORK BOX ── */
+  .hw-box {
+    background: linear-gradient(135deg, #0f172a, #1e1b4b);
+    color: #e2e8f0;
+    border-radius: 14px;
+    padding: 30px 32px;
+    margin: 24px 0;
+  }
+  .hw-box .hw-tag {
+    display: inline-block;
+    background: rgba(129,140,248,0.3);
+    color: #a5b4fc;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .hw-box h3 { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+  .hw-box h3 span { color: #818cf8; }
+  .hw-box p  { font-size: 14px; color: #94a3b8; margin-bottom: 10px; }
+  .hw-box ul { padding-left: 18px; }
+  .hw-box li { font-size: 14px; color: #cbd5e1; margin-bottom: 6px; }
+  .hw-box .hw-section-title {
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #818cf8;
+    margin: 18px 0 8px;
+    font-weight: 700;
+  }
+
+  /* Print */
+  @media print {
+    body { font-size: 12px; }
+    .cover { padding: 30px 20px; }
+    .code-block, .prompt-card { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════ COVER ══ -->
+<div class="cover">
+  <div class="cover-tag">AI-Driven UI Foundations · College Course</div>
+  <h1>Session 3: <span>AI UX Writing</span><br>&amp; Global Context</h1>
+  <p class="cover-sub">Complete teaching &amp; learning materials for an international classroom (Myanmar students studying in Vietnam). All practice uses free, accessible tools only.</p>
+  <div class="cover-pills">
+    <span class="pill">⏱ <strong>5 hrs</strong> In-class</span>
+    <span class="pill">🏠 <strong>4 hrs</strong> Homework</span>
+    <span class="pill">🌐 English Language</span>
+    <span class="pill">🎓 Capstone Kickoff</span>
+    <span class="pill">🆓 Free Tools Only</span>
+    <span class="pill">👥 Team Project</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ TOC ══ -->
+<div class="page">
+<div class="toc">
+  <h4>📋 Document Contents</h4>
+  <ol>
+    <li><span class="toc-section">SECTION A — Lecturer's Teaching Guide</span></li>
+    <li><a href="#a1">A1. Full 5-Hour Lesson Plan (Timeline)</a></li>
+    <li><a href="#a2">A2. Demo Scripts &amp; Instructor Notes</a></li>
+    <li><a href="#a3">A3. In-Class Lab Supervision Checkpoints</a></li>
+    <li><a href="#a4">A4. Facilitation Tips for International Classrooms</a></li>
+    <li><span class="toc-section" style="margin-top:12px;">SECTION B — Student Handout</span></li>
+    <li><a href="#b1">Part 1: Core Concepts</a></li>
+    <li><a href="#b2">Part 2: Step-by-Step Lab (Free Tools)</a></li>
+    <li><a href="#b3">Part 3: Homework — Final Capstone Kickoff</a></li>
+    <li><a href="#refs">References</a></li>
+  </ol>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ SECTION A ══ -->
+<div class="section-divider" id="section-a">
+  <span class="sd-icon">🎓</span>
+  <div>
+    <h2>SECTION A: Lecturer's Teaching Guide</h2>
+    <p>For the Instructor — Not for distribution to students</p>
+  </div>
+</div>
+
+<div class="alert alert-warn">
+  <span class="alert-icon">🔒</span>
+  <div class="alert-body">
+    <strong>Instructor-Only Section</strong>
+    <p>This section contains facilitation notes, demo scripts, and checkpoint rubrics intended for the instructor. Please print or share Section B only with students.</p>
+  </div>
+</div>
+
+
+<!-- A1. LESSON PLAN -->
+<div class="card" id="a1">
+  <div class="card-header">
+    <span>🗓️</span>
+    <h3>A1 — Full 5-Hour Lesson Plan</h3>
+    <span class="badge badge-indigo">Timeline</span>
+  </div>
+
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--accent-a);"></div>
+      <div class="tl-time">Hour 1 — 0:00 – 1:00</div>
+      <div class="tl-title">🪦 The Death of Lorem Ipsum — Why Fake Text Kills Real Design</div>
+      <div class="tl-body">
+        <p><strong>Goal:</strong> Students understand why professional teams ban placeholder text and what "Global Context" means for international products.</p>
+        <ul>
+          <li><strong>[0:00 – 0:10] Warm-up Activity.</strong> Project three screenshots on screen: (A) a food-delivery app with "Lorem ipsum dolor sit amet…" in product descriptions; (B) the same app with realistic Vietnamese/English product text; (C) a third with Burmese names and prices. Ask: <em>"Which design can you actually test? Which one feels real?"</em> Let 2–3 students answer.</li>
+          <li><strong>[0:10 – 0:30] Lecture: The Agile Ban on Lorem Ipsum.</strong> Explain: In modern Agile sprint reviews, stakeholders need to evaluate real user flows — can a user actually read a price, understand a product name, trust a CTA button? Placeholder text makes this impossible. Reference the Nielsen Norman Group finding that users evaluate text during usability testing (<a href="#refs">see References</a>). Key terms to write on board: <em>Realistic Data, Localization, Content Placeholder, UX Writing.</em></li>
+          <li><strong>[0:30 – 0:45] Lecture: Global Context.</strong> Explain: A UI built by a team in one country is often used by people in another. "Global Context" means designing text that works across currencies (₫ vs K vs $), date formats (DD/MM/YYYY vs MM/DD), name lengths (Vietnamese two-part names vs Myanmar four-part names), and right-to-left readiness. Show a concrete example: a truncated username field that cuts off "Thandar Kyaw Zin" to "Thandar K" — a simple bug caused by ignoring name length variation.</li>
+          <li><strong>[0:45 – 1:00] Discussion.</strong> Ask: "What data in your capstone project could be different if your app was used in Myanmar vs Vietnam vs the US?" Collect 3–4 ideas on the board (currency, language of product names, address format, phone number format).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot" style="background:#7c3aed;"></div>
+      <div class="tl-time">Hour 2 — 1:00 – 2:00</div>
+      <div class="tl-title">🛡️ The Golden Rule of AI Security + Industry vs. Free Tools</div>
+      <div class="tl-body">
+        <p><strong>Goal:</strong> Students learn data safety before they touch any AI tool. Then understand the landscape of tools — paid vs free.</p>
+        <ul>
+          <li><strong>[1:00 – 1:20] THE GOLDEN RULE — Lecture &amp; Discussion.</strong>
+            <br>Write on board: <em>"NEVER input real business data into open AI tools."</em>
+            <br>Define what counts as sensitive data: real client names, actual business revenue figures, private user personal information (phone, email, ID), internal product roadmap details, unpublished prices, medical or financial records.
+            <br>Explain WHY: Free ChatGPT (and most free AI tools) use conversations to train their models. Whatever you type may be stored and used. If a student uploads a real client's user database to generate names, that data becomes training material for a commercial company. This is an ethical and potentially legal violation.
+            <br>Show the safe alternative: Use <em>anonymized / fictionalized</em> data. Instead of "Generate names for our client Viet Coffee House's 10 bestsellers," say "Generate names for 10 items in a fictional Vietnamese coffee shop app."
+          </li>
+          <li><strong>[1:20 – 1:30] Quick Drill — Safe or Not?</strong> Read each scenario aloud. Students say "Safe ✅" or "Dangerous ❌":
+            <br>• "Generate product names for a fictional fast-food app" → ✅
+            <br>• "Here is my client's actual customer list, generate bios" → ❌
+            <br>• "Create fake user reviews for a coffee app" → ✅
+            <br>• "Here is our company's internal salary data, format it nicely" → ❌
+          </li>
+          <li><strong>[1:30 – 1:50] Industry vs. Free Tools — Comparison Overview.</strong>
+            <br>Briefly acknowledge industry-grade tools students may encounter at work: <em>Midjourney</em> (paid, $10–30/month) for photorealistic image gen; <em>ChatGPT Plus / GPT-4o</em> (paid) for higher quality text; <em>Adobe Firefly</em> (paid, commercially safe) for licensed image generation; <em>GitHub Copilot</em> (paid) for code.
+            <br>Then transition: "For this course and your Capstone, you will use tools that are 100% free and sufficient for student-level Hi-fi prototyping."
+            <br>Show the free stack: ChatGPT (free tier), Recraft.ai or Leonardo.ai (free tier), Content Reel Figma plugin (free). Display the comparison table (see Section B, Part 1 for student reference).
+          </li>
+          <li><strong>[1:50 – 2:00] Q&amp;A Buffer.</strong> Answer questions about tool accounts, how to sign up, clarify what counts as "free."</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--accent-b);"></div>
+      <div class="tl-time">Hour 3 — 2:00 – 3:00</div>
+      <div class="tl-title">🤖 Live Demo: JSON-Mindset Prompting + Content Reel in Figma</div>
+      <div class="tl-body">
+        <p><strong>Goal:</strong> Students see exactly how to generate structured UX text and auto-fill it into a Figma design. Mirror your screen for the class.</p>
+        <ul>
+          <li><strong>[2:00 – 2:05] Introduce the JSON-Mindset concept.</strong> Say: "A developer never sees your Figma design as a pretty picture. They see it as data fields. Every piece of text on screen corresponds to a key in a database or API response. When you name your text layers to match those keys, you eliminate confusion and speed up handoff."</li>
+          <li><strong>[2:05 – 2:20] Demo A — Generating Structured Text with Free ChatGPT.</strong>
+            <br>Open chatgpt.com in the browser (free tier, no login needed for students to observe).
+            <br>Type Prompt Formula 1 (see Section B, Step 2 for exact text) — the JSON food-item generator.
+            <br>Show the response. Point out the structure: <code>item_name</code>, <code>price</code>, <code>short_description</code>.
+            <br>Copy the JSON output. Paste into a Figma text layer manually to show the concept works, before Content Reel.
+            <br>Then type Prompt Formula 2 — the user profile generator. Show how you get consistent, realistic fake names, bios, and avatars-descriptions.
+          </li>
+          <li><strong>[2:20 – 2:40] Demo B — Content Reel Plugin: Install &amp; Use.</strong>
+            <br>Open Figma → your demo food-app frame.
+            <br>Go to: Plugins → Manage Plugins → search "Content Reel" → Install.
+            <br>Open the plugin. Show the default datasets (Names, Job Titles, Lorem…).
+            <br>Click "Create a Custom Dataset" → paste the JSON array ChatGPT gave you.
+            <br>Select all <code>item_name</code> text layers on screen (click one, Cmd/Ctrl+A for same-type selection or hold Shift+click each).
+            <br>In Content Reel, choose your custom dataset → click Apply.
+            <br>Watch the text fields populate with real product names.
+            <br>Repeat for <code>price</code> fields. Highlight the speed: "In 30 seconds, we just filled 12 text fields with realistic data. This would take 10 minutes manually."
+          </li>
+          <li><strong>[2:40 – 3:00] Demo C — Free Image Generation with Recraft.ai.</strong>
+            <br>Open recraft.ai in browser (free account, show students how to sign up in ~30 seconds).
+            <br>Type Prompt Formula 3 (see Section B, Step 4) — flat vector icon of a burger.
+            <br>Show output. Download SVG. Drag into Figma frame.
+            <br>Try one more: a product hero image for a coffee app.
+            <br>Show Leonardo.ai as an alternative if Recraft is slow or down: same basic workflow, same free tier.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--accent-c);"></div>
+      <div class="tl-time">Hour 4 — 3:00 – 4:00</div>
+      <div class="tl-title">🔬 In-Class Lab — Teams Assemble Screens</div>
+      <div class="tl-body">
+        <p><strong>Goal:</strong> Teams use their Session 2 components to assemble 3 complete screen skeletons, then begin filling with real content. Instructor circulates and runs checkpoints.</p>
+        <ul>
+          <li><strong>[3:00 – 3:05] Lab Briefing.</strong> Tell teams: "Your goal this hour is to have a skeleton of your 3 core screens assembled in Figma. All components from Session 2 should be dragged into frames and arranged. You do not need to fill all text yet — that is your homework. But you must have the structure visible."</li>
+          <li><strong>[3:05 – 3:55] Supervised Lab Time.</strong> Circulate between teams. Run the four checkpoints below (Section A3). Watch for:
+            <ul>
+              <li>Students forgetting to use their component library (drawing new shapes instead)</li>
+              <li>Layers panel chaos — no naming, random group structure</li>
+              <li>Lorem ipsum already appearing (remind them the deduction)</li>
+              <li>One team member doing all the work while others watch</li>
+            </ul>
+          </li>
+          <li><strong>[3:55 – 4:00] Quick Whole-Class Sync.</strong> Ask 1–2 teams to share screen for 1 minute each. Quick peer feedback: "What is one thing they did well?" No negative feedback in public — keep this positive.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--warn);"></div>
+      <div class="tl-time">Hour 5 — 4:00 – 5:00</div>
+      <div class="tl-title">🏁 Capstone Kickoff Briefing + Q&amp;A + Session Wrap-Up</div>
+      <div class="tl-body">
+        <p><strong>Goal:</strong> Every team leaves knowing exactly what they need to produce for homework. Zero ambiguity about requirements.</p>
+        <ul>
+          <li><strong>[4:00 – 4:25] Capstone Homework Briefing.</strong> Walk through the homework requirements in Section B, Part 3 in detail. Read each requirement aloud. Emphasize the fatal deductions. Make sure every team understands: (a) what 3 screens they must complete, (b) that all text must be ChatGPT-generated English, (c) that all images must be from Recraft.ai or Leonardo.ai (free), (d) the exact layer naming convention (JSON-style keys).</li>
+          <li><strong>[4:25 – 4:40] Live Q&amp;A.</strong> Answer any questions about the homework, tools, or process. Common questions to prepare for:
+            <ul>
+              <li>"Can we use Canva for images?" → Not preferred; Recraft/Leonardo produces better vector assets. Canva OK as a last resort but layer them into Figma properly.</li>
+              <li>"What if our app isn't food/delivery?" → The prompt formulas in the handout are templates — adapt the category (e.g., replace "fast-food" with "fitness tracker" or "travel booking").</li>
+              <li>"Can we use Vietnamese text?" → For this session, all UI text must be English (Global Context exercise). Localization layer is optional bonus.</li>
+            </ul>
+          </li>
+          <li><strong>[4:40 – 5:00] Reflection &amp; Exit Tickets.</strong>
+            <br>Give each student a sticky note (physical or digital on FigJam). Ask them to write:
+            <br>1. One thing that changed how they think about UX text.
+            <br>2. One concern or question they still have.
+            <br>Collect exit tickets. Use the concerns list to open Session 4.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div><!-- /timeline -->
+</div><!-- /card -->
+
+
+<!-- A2. DEMO SCRIPTS -->
+<div class="card" id="a2">
+  <div class="card-header">
+    <span>🎬</span>
+    <h3>A2 — Demo Script Notes</h3>
+    <span class="badge badge-sky">Instructor Reference</span>
+  </div>
+
+  <p style="font-size:14px;color:#475569;margin-bottom:16px;">Use these scripted lines verbatim or as near-verbatim as possible during your live demo to ensure key concepts land clearly for non-native English speakers.</p>
+
+  <div class="alert alert-info">
+    <span class="alert-icon">🗣️</span>
+    <div class="alert-body">
+      <strong>When introducing the JSON Mindset:</strong>
+      <p>"Imagine you are a chef. The Figma design is your restaurant menu that customers see. But the kitchen — the developer's code — needs a recipe card. That recipe card is JSON. Every item on the menu has a <code>name</code>, a <code>price</code>, a <code>description</code>. When you name your Figma layers with those same words, the kitchen and the menu speak the same language. No confusion. Faster delivery."</p>
+    </div>
+  </div>
+
+  <div class="alert alert-info">
+    <span class="alert-icon">🗣️</span>
+    <div class="alert-body">
+      <strong>When explaining why Lorem Ipsum is banned:</strong>
+      <p>"Lorem Ipsum is a lie we tell ourselves. We say 'the content doesn't matter yet, let's just see the layout.' But in user testing, people read everything. They read 'Lorem ipsum dolor sit amet' and they stop trusting the product. They feel like it is not finished. And they are right — it is not finished. Real text reveals real problems: is the button label too long? Does the product name fit in one line? You cannot answer those questions with fake Latin."</p>
+    </div>
+  </div>
+
+  <div class="alert alert-warn">
+    <span class="alert-icon">🗣️</span>
+    <div class="alert-body">
+      <strong>When delivering the Golden Rule of AI Security:</strong>
+      <p>"This rule is not optional. It is not a suggestion. In a professional setting, breaking this rule can end your career or expose your company to a lawsuit. The free version of ChatGPT is a public tool. When you type something into it, treat it like writing on a public whiteboard that thousands of people can see. Would you write your client's password on a whiteboard in a café? No. Same rule applies here."</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- A3. CHECKPOINTS -->
+<div class="card" id="a3">
+  <div class="card-header">
+    <span>✅</span>
+    <h3>A3 — In-Class Lab Supervision Checkpoints</h3>
+    <span class="badge badge-emerald">Rubric</span>
+  </div>
+
+  <p style="font-size:14px;color:#475569;margin-bottom:20px;">Visit each team at least once during the lab hour (Hour 4). Use these four checkpoints to evaluate progress and provide targeted feedback.</p>
+
+  <div class="checkpoint">
+    <div class="checkpoint-title">🔵 Checkpoint 1 — Component Usage (Visit at ~3:15)</div>
+    <ul>
+      <li>Are students dragging components from their Session 2 library, or drawing new elements from scratch?</li>
+      <li>Is the component library accessible and organized in Figma's Assets panel?</li>
+      <li>Feedback if failing: "Go to Assets panel → your component library → drag from there. Do not draw a new button."</li>
+    </ul>
+  </div>
+
+  <div class="checkpoint">
+    <div class="checkpoint-title">🟢 Checkpoint 2 — Layer Naming (Visit at ~3:25)</div>
+    <ul>
+      <li>Open the Layers panel on their Figma file. Are layers named with JSON-style keys? (e.g., <code>card/product_name</code>, <code>btn/add_to_cart</code>)</li>
+      <li>Are there layers named "Rectangle 14" or "Frame 47"? → Immediate feedback required.</li>
+      <li>Red flag: A layers panel that looks like "Group 1 → Group 2 → Group 3 → Frame 8"</li>
+    </ul>
+  </div>
+
+  <div class="checkpoint">
+    <div class="checkpoint-title">🟡 Checkpoint 3 — No Lorem Ipsum (Visit at ~3:40)</div>
+    <ul>
+      <li>Click through all visible text layers. Is any text "Lorem ipsum" or clearly placeholder gibberish?</li>
+      <li>If found: remind them of the -40 point deduction and give them time to fix it now using their ChatGPT prompt.</li>
+      <li>Acceptable placeholder at this stage: blank text layer, or "[Product Name Here]" type labels — as long as it is NOT Lorem Ipsum.</li>
+    </ul>
+  </div>
+
+  <div class="checkpoint">
+    <div class="checkpoint-title">🔴 Checkpoint 4 — Team Participation (Observe throughout)</div>
+    <ul>
+      <li>Is every team member actively contributing? (One person in Figma, one generating content in ChatGPT, one in Recraft.ai is ideal.)</li>
+      <li>If one person is idle: give them a specific task. "You — open Recraft.ai and generate 3 product images. You — open ChatGPT and generate 10 product names. You — name these layers."</li>
+      <li>Note team dynamics for your gradebook: participation score is part of the capstone rubric.</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- A4. FACILITATION TIPS -->
+<div class="card" id="a4">
+  <div class="card-header">
+    <span>🌏</span>
+    <h3>A4 — Facilitation Tips for International Classrooms</h3>
+    <span class="badge badge-amber">Pedagogy</span>
+  </div>
+
+  <div class="tl-body">
+    <ul style="padding-left:20px;font-size:14px;color:#334155;">
+      <li style="margin-bottom:10px;"><strong>Speak slower, write key terms.</strong> When introducing new vocabulary (UX Writing, JSON Mindset, Localization), write the term on the board AND give an example in the same breath. Myanmar students may understand English reading better than English listening.</li>
+      <li style="margin-bottom:10px;"><strong>Use local product examples.</strong> When demonstrating ChatGPT prompts, use food items students recognize: "Mohinga," "Laphet Thoke," "Bun bo Hue," "Banh mi." This makes the exercise tangible and culturally grounded.</li>
+      <li style="margin-bottom:10px;"><strong>Anticipate internet reliability issues.</strong> Have a pre-generated ChatGPT JSON output saved as a text file. If the internet is slow, paste it from your file to keep the demo moving.</li>
+      <li style="margin-bottom:10px;"><strong>Normalize the learning curve.</strong> Students from Myanmar may not have prior exposure to design tools. Praise effort and process, not just output. "Your layer naming is already better than many professional teams I've seen" is genuinely encouraging and true for early-stage learners.</li>
+      <li style="margin-bottom:10px;"><strong>Avoid jargon without context.</strong> "API response," "JSON payload," "sprint review" — define each term the first time you use it. A quick parenthetical ("JSON — it is a way of writing data that both humans and computers can read") prevents confusion from compounding.</li>
+      <li style="margin-bottom:10px;"><strong>Account for tool language barriers.</strong> Recraft.ai and Leonardo.ai interfaces are in English. Pre-teach the key buttons: "Generate," "Download SVG," "Style: Vector." Walk through the interface once slowly before the lab.</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ SECTION B ══ -->
+<div class="section-divider" id="section-b">
+  <span class="sd-icon">📖</span>
+  <div>
+    <h2>SECTION B: Student Handout</h2>
+    <p>Session 3 — AI UX Writing &amp; Global Context · Keep this guide open throughout class and homework</p>
+  </div>
+</div>
+
+<div class="alert alert-success">
+  <span class="alert-icon">👋</span>
+  <div class="alert-body">
+    <strong>How to Use This Handout</strong>
+    <p>This document is your complete reference for Session 3. During class, follow along with the instructor using Part 2. After class, use Part 3 for your homework. Every step includes exact click-by-click instructions — you should never be stuck not knowing what to press next.</p>
+  </div>
+</div>
+
+<!-- ── PART 1: CORE CONCEPTS ── -->
+<div class="section-divider" id="b1" style="background:linear-gradient(90deg,#065f46,#047857);margin-top:16px;">
+  <span class="sd-icon">💡</span>
+  <div>
+    <h2>PART 1: Core Concepts</h2>
+    <p>Read before the lab. These ideas form the foundation of everything you will build.</p>
+  </div>
+</div>
+
+
+<div class="card">
+  <div class="card-header">
+    <span>1️⃣</span>
+    <h3>UX Writing &amp; The Global Context</h3>
+    <span class="badge badge-emerald">Concept</span>
+  </div>
+
+  <h4 style="font-size:15px;margin-bottom:8px;">What is UX Writing?</h4>
+  <p style="font-size:14px;color:#334155;margin-bottom:14px;">UX Writing is the practice of writing all the text that appears inside a user interface — button labels, error messages, product names, tooltips, empty state messages, onboarding copy. A UX Writer thinks about every word the user will read, and makes sure it is clear, helpful, and consistent.</p>
+
+  <h4 style="font-size:15px;margin-bottom:8px;">Why "Lorem Ipsum" Ruins Design Testing</h4>
+  <p style="font-size:14px;color:#334155;margin-bottom:10px;">Lorem ipsum is fake Latin text that designers have used for centuries to fill space when real content isn't ready. It looks like this:</p>
+
+  <div class="json-grid">
+    <div class="json-panel bad">
+      <div class="panel-label">❌ Bad — Lorem Ipsum</div>
+      <pre>Lorem ipsum dolor sit amet,
+consectetur adipiscing elit.
+Sed do eiusmod tempor.
+
+Price: $00.00
+Button: [Lorem]</pre>
+    </div>
+    <div class="json-panel good">
+      <div class="panel-label">✅ Good — Realistic Data</div>
+      <pre>"Crispy Banh Mi Burger"
+A toasted bánh mì bun with
+crispy chicken and pickled
+daikon. A fusion classic.
+
+Price: 85,000 ₫
+Button: Add to Cart</pre>
+    </div>
+  </div>
+
+  <div class="alert alert-warn" style="margin-top:8px;">
+    <span class="alert-icon">⚠️</span>
+    <div class="alert-body">
+      <strong>The Problem with Lorem Ipsum in Testing</strong>
+      <ul>
+        <li>Users in usability tests <em>stop trusting</em> the product — it looks unfinished.</li>
+        <li>Designers cannot see if real text is too long for the button, or if the product name breaks into three lines.</li>
+        <li>Developers cannot understand what real content will look like, so they build the wrong-size containers.</li>
+        <li>In Agile sprint reviews, stakeholders cannot give feedback on content — only on color and shape.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h4 style="font-size:15px;margin:16px 0 8px;">What is "Global Context"?</h4>
+  <p style="font-size:14px;color:#334155;margin-bottom:10px;">Global Context means designing with the awareness that your app may be used by people from different countries. This affects:</p>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Data Type</th>
+        <th>Myanmar Format</th>
+        <th>Vietnam Format</th>
+        <th>US Format</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Currency</td><td>5,000 K (Kyat)</td><td>85,000 ₫ (VND)</td><td>$4.99 (USD)</td></tr>
+      <tr><td>Date</td><td>DD/MM/YYYY</td><td>DD/MM/YYYY</td><td>MM/DD/YYYY</td></tr>
+      <tr><td>Full Name</td><td>Thandar Kyaw Zin (long)</td><td>Nguyễn Văn A (medium)</td><td>Jane Doe (short)</td></tr>
+      <tr><td>Phone</td><td>+95 9-xxx-xxxx</td><td>+84 9x-xxx-xxxx</td><td>+1 (555) 000-0000</td></tr>
+      <tr><td>Address</td><td>No./Street/Township/City</td><td>Số/Đường/Phường/Quận</td><td>Street, City, State ZIP</td></tr>
+    </tbody>
+  </table>
+
+  <div class="alert alert-info" style="margin-top:14px;">
+    <span class="alert-icon">💬</span>
+    <div class="alert-body">
+      <strong>Key Takeaway</strong>
+      <p>When you generate realistic data for your app, think about the data types above. If your app shows user profiles, generate names that represent your target market — not just Western names. If your app shows prices, use the correct currency format. This is what professional UX teams mean by "realistic data."</p>
+    </div>
+  </div>
+</div>
+
+
+<div class="card">
+  <div class="card-header">
+    <span>2️⃣</span>
+    <h3>Data Security &amp; Ethics</h3>
+    <span class="badge badge-red">Critical — Read Carefully</span>
+  </div>
+
+  <div class="alert alert-danger">
+    <span class="alert-icon">🚨</span>
+    <div class="alert-body">
+      <strong>THE GOLDEN RULE — Non-Negotiable</strong>
+      <p>NEVER input real, sensitive, or private data into free AI tools like ChatGPT Free, Recraft.ai, or Leonardo.ai. Violations of this rule are a -40 point fatal deduction on your Capstone Project. In a real job, this could get you fired or expose your company to legal action.</p>
+    </div>
+  </div>
+
+  <h4 style="font-size:15px;margin-bottom:12px;">What counts as "Sensitive Data"?</h4>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Category</th>
+        <th class="paid-col">❌ NEVER Input This</th>
+        <th class="free-col">✅ Safe to Input (Fictional)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>People</td>
+        <td class="paid-col">Real customer names, emails, phone numbers, ID numbers</td>
+        <td class="free-col">"Generate 5 fictional Vietnamese user names"</td>
+      </tr>
+      <tr>
+        <td>Business</td>
+        <td class="paid-col">Actual client revenue, real product prices, internal strategy documents</td>
+        <td class="free-col">"Generate prices for a fictional coffee shop (50,000–120,000 ₫ range)"</td>
+      </tr>
+      <tr>
+        <td>Content</td>
+        <td class="paid-col">Client's confidential brand guidelines, proprietary copyrighted text</td>
+        <td class="free-col">"Write a tagline for a fictional food delivery app"</td>
+      </tr>
+      <tr>
+        <td>Credentials</td>
+        <td class="paid-col">Passwords, API keys, login details (NEVER under any circumstances)</td>
+        <td class="free-col">There is no safe version of this. Never include.</td>
+      </tr>
+      <tr>
+        <td>Medical/Legal</td>
+        <td class="paid-col">Real patient records, legal case details, financial account data</td>
+        <td class="free-col">"Generate fictional health app user profiles"</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="font-size:14px;color:#334155;margin-top:16px;"><strong>The Simple Test:</strong> Before you press "Send" in ChatGPT, ask yourself: <em>"If this text appeared on a public website, would it harm a person or a company?"</em> If yes → rewrite it as fiction first.</p>
+</div>
+
+
+<div class="card">
+  <div class="card-header">
+    <span>3️⃣</span>
+    <h3>The JSON Mindset for UX Text</h3>
+    <span class="badge badge-indigo">Developer's Eye</span>
+  </div>
+
+  <p style="font-size:14px;color:#334155;margin-bottom:16px;">Developers see UI text not as "words on screen" but as data stored in a database and retrieved by code. Every text field in your UI corresponds to a <strong>key</strong> in a data structure. When you design, you must think like a developer and name your layers using those same keys.</p>
+
+  <h4 style="font-size:15px;margin-bottom:12px;">JSON Structure — What It Looks Like</h4>
+  <p style="font-size:14px;color:#334155;margin-bottom:10px;">JSON (JavaScript Object Notation) is a format for organizing data. Here is an example of how a developer sees a product card in a food delivery app:</p>
+
+  <div class="code-block">
+    <span class="code-label">JSON — Product Card Data</span>
+    <pre><span class="c">// This is what the developer's API returns for ONE product card</span>
+{
+  <span class="k">"product_id"</span>: <span class="s">"prod_0042"</span>,
+  <span class="k">"item_name"</span>: <span class="s">"Crispy Banh Mi Burger"</span>,
+  <span class="k">"short_description"</span>: <span class="s">"Toasted bánh mì bun, crispy chicken, pickled daikon"</span>,
+  <span class="k">"price"</span>: <span class="n">85000</span>,
+  <span class="k">"price_display"</span>: <span class="s">"85,000 ₫"</span>,
+  <span class="k">"category_tag"</span>: <span class="s">"Burgers"</span>,
+  <span class="k">"rating"</span>: <span class="n">4.7</span>,
+  <span class="k">"review_count"</span>: <span class="n">238</span>,
+  <span class="k">"image_url"</span>: <span class="s">"https://cdn.app.com/products/prod_0042.jpg"</span>,
+  <span class="k">"is_available"</span>: <span class="n">true</span>
+}</pre>
+  </div>
+
+  <h4 style="font-size:15px;margin:16px 0 12px;">How to Name Figma Layers with the JSON Mindset</h4>
+
+  <div class="json-grid">
+    <div class="json-panel bad">
+      <div class="panel-label">❌ Bad Layer Names</div>
+      <pre>Frame 1
+  Group 7
+    Rectangle 3
+    Text 1
+    Text 2
+    Image placeholder
+    Button 1</pre>
+    </div>
+    <div class="json-panel good">
+      <div class="panel-label">✅ Good Layer Names (JSON-style)</div>
+      <pre>card/product
+  card/product__image
+  card/product__item_name
+  card/product__short_description
+  card/product__price_display
+  card/product__rating
+  card/product__btn_add_to_cart</pre>
+    </div>
+  </div>
+
+  <h4 style="font-size:15px;margin:16px 0 12px;">Layer Naming Convention</h4>
+  <table class="compare-table">
+    <thead>
+      <tr><th>Layer Type</th><th>Naming Pattern</th><th>Example</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Container frame</td><td><code>screen/screen_name</code></td><td><code>screen/home_feed</code></td></tr>
+      <tr><td>Component group</td><td><code>card/component_name</code></td><td><code>card/product</code></td></tr>
+      <tr><td>Text — primary</td><td><code>parent__field_key</code></td><td><code>card/product__item_name</code></td></tr>
+      <tr><td>Text — secondary</td><td><code>parent__field_key</code></td><td><code>card/product__price_display</code></td></tr>
+      <tr><td>Image slot</td><td><code>parent__image</code></td><td><code>card/product__image</code></td></tr>
+      <tr><td>Button</td><td><code>parent__btn_action</code></td><td><code>card/product__btn_add_to_cart</code></td></tr>
+      <tr><td>Icon</td><td><code>parent__icon_name</code></td><td><code>nav__icon_home</code></td></tr>
+    </tbody>
+  </table>
+
+  <div class="alert alert-success" style="margin-top:14px;">
+    <span class="alert-icon">💡</span>
+    <div class="alert-body">
+      <strong>Why This Matters for Your Career</strong>
+      <p>When you deliver a Figma file to a developer with proper JSON-style layer names, they can use tools like Figma's Dev Mode or Zeplin to read your layers directly and map them to their code variables. This saves hours of back-and-forth communication. Designers who do this are considered senior-level collaborators.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ── PART 2: STEP-BY-STEP LAB ── -->
+<div class="section-divider" id="b2" style="background:linear-gradient(90deg,#1e3a8a,#1d4ed8);margin-top:16px;">
+  <span class="sd-icon">🔬</span>
+  <div>
+    <h2>PART 2: Step-by-Step Lab</h2>
+    <p>In-class &amp; self-study guide · Free tools only · Follow every click exactly</p>
+  </div>
+</div>
+
+<div class="alert alert-info" style="margin-bottom:24px;">
+  <span class="alert-icon">🛠️</span>
+  <div class="alert-body">
+    <strong>Your Free Tool Stack — Open These Now</strong>
+    <ul>
+      <li><strong>Figma</strong> (Desktop app or figma.com) — your design file from Session 2</li>
+      <li><strong>ChatGPT Free</strong> — chatgpt.com (no account required for basic use, but sign up free for history)</li>
+      <li><strong>Recraft.ai</strong> — recraft.ai (free account: ~30 generations/day)</li>
+      <li><strong>Leonardo.ai</strong> — app.leonardo.ai (free account: ~150 tokens/day) — BACKUP if Recraft is slow</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- STEP 1 -->
+<div class="step-box">
+  <div class="step-header">
+    <div class="step-num">1</div>
+    <h4>Assembling the Skeleton — Dragging Components Into Screens</h4>
+    <span class="step-est">⏱ ~30 min</span>
+  </div>
+  <div class="step-body">
+    <p>Before you fill your screens with content, you need to build the structural skeleton using the components your team created in Session 2. Think of this like placing empty shelves before putting products on them.</p>
+
+    <p><strong>Before you start, confirm:</strong></p>
+    <ul>
+      <li>Your Session 2 Figma file is open and your component library is published or available.</li>
+      <li>You have identified your 3 core screens (e.g., Home Feed, Product Detail, Cart/Checkout).</li>
+      <li>Your team has agreed on which 3 screens these are.</li>
+    </ul>
+
+    <hr style="border:none;border-top:1px solid #e2e8f0;margin:16px 0;">
+
+    <p><strong>Click-by-Click: Building a Screen Frame</strong></p>
+    <ol class="click-steps">
+      <li>Open your Figma project file. Make sure you are in the correct Page (e.g., "Session 3 — Screens").</li>
+      <li>Press <strong>F</strong> on your keyboard to activate the Frame tool. This is how you create a new screen container.</li>
+      <li>In the right panel under "Frame," select the phone size your team agreed on (recommended: <strong>iPhone 14 — 390 × 844 px</strong> or <strong>Android — 360 × 800 px</strong>).</li>
+      <li>Click once on the canvas to place a frame at that size. You should now see an empty rectangle labeled "Frame 1."</li>
+      <li>Immediately rename it: Double-click the frame name in the Layers panel on the left. Type the JSON-style name, for example: <code>screen/home_feed</code>. Press Enter.</li>
+      <li>Repeat Steps 2–5 for your other 2 screens. Place them side by side on the canvas with some space between them so you can work on all three.</li>
+      <li>Now open the <strong>Assets panel</strong>: click the grid icon (⊞) in the left sidebar, or press <strong>Ctrl+Alt+O</strong> (Windows) / <strong>Cmd+Option+O</strong> (Mac).</li>
+      <li>In the Assets panel, find your team's component library. You should see components from Session 2: Cards, Navigation Bars, Buttons, Headers, etc.</li>
+      <li>Click and <strong>drag</strong> a component (e.g., a Product Card) from the Assets panel onto your <code>screen/home_feed</code> frame. Do not release the mouse until your cursor is inside the frame — you will see the frame highlight blue when you are inside it.</li>
+      <li>Release the mouse to drop the component inside the frame. It is now a component instance — you can change the text and images without breaking the master component.</li>
+      <li>Arrange multiple component instances to fill the screen layout. For a home feed: stack 3–4 product cards vertically. For a product detail: place a hero image area at top, then a description section, then an "Add to Cart" button at the bottom.</li>
+      <li>Name each component layer immediately after placing it. Click the layer in the Layers panel → double-click to rename → use JSON-style naming (e.g., <code>card/product__item_01</code>, <code>card/product__item_02</code>).</li>
+    </ol>
+
+    <div class="alert alert-warn" style="margin-top:12px;">
+      <span class="alert-icon">⚠️</span>
+      <div class="alert-body">
+        <strong>Common Mistake: Drawing Instead of Dragging</strong>
+        <p>If you find yourself drawing a new rectangle with the Rectangle tool (R) because you cannot find a component — STOP. Ask your team where the component is in the Assets panel. Drawing new elements instead of using components creates inconsistency and breaks the design system. If the component truly does not exist yet, create it first, then drag it.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- STEP 2 -->
+<div class="step-box">
+  <div class="step-header">
+    <div class="step-num">2</div>
+    <h4>AI UX Writing with Free ChatGPT — Generating Realistic English Data</h4>
+    <span class="step-est">⏱ ~25 min</span>
+  </div>
+  <div class="step-body">
+    <p>Now you will use ChatGPT (free tier) to generate realistic text content for your UI. You will use exact prompt formulas designed to give you structured, JSON-formatted output that is easy to copy into Figma.</p>
+
+    <p><strong>Click-by-Click: Opening ChatGPT Free</strong></p>
+    <ol class="click-steps">
+      <li>Open a browser (Chrome recommended). Go to <strong>chatgpt.com</strong>.</li>
+      <li>If you have a free account, click "Log in." If not, you can use it without logging in for basic prompts, but creating a free account saves your history.</li>
+      <li>Click the text box at the bottom of the screen where it says "Message ChatGPT."</li>
+      <li>Type or paste your prompt (see Prompt Formulas below).</li>
+      <li>Press <strong>Enter</strong> or click the send arrow (→) to submit.</li>
+      <li>Wait for the response to finish generating (usually 5–15 seconds).</li>
+      <li>When complete, click anywhere in the response text → press <strong>Ctrl+A</strong> (Windows) / <strong>Cmd+A</strong> (Mac) to select all the response text, then <strong>Ctrl+C / Cmd+C</strong> to copy it. Paste it into a notes document (Notepad, Google Doc, or a Figma text layer) to keep it accessible.</li>
+    </ol>
+
+    <hr style="border:none;border-top:1px solid #e2e8f0;margin:16px 0;">
+
+    <p><strong>📋 PROMPT FORMULA 1 — Product/Menu Items (JSON Format)</strong></p>
+    <p>Use this when your app contains products, menu items, services, or any list of things users can browse and purchase.</p>
+
+    <div class="prompt-card">
+      <div class="prompt-title">EXACT PROMPT — Copy &amp; Paste This Into ChatGPT</div>
+      <pre><span class="p">Act as a senior UX Writer for a mobile app. Your task is to generate
+realistic, compelling UI content — not Lorem Ipsum.</span>
+
+Generate a JSON array of <span class="n">8</span> realistic items for a fictional
+<span class="s">[YOUR APP CATEGORY — e.g., "Vietnamese street food delivery app"]</span>.
+
+Each item must include these exact keys:
+- <span class="k">"item_name"</span>: A specific, realistic product name (max 4 words)
+- <span class="k">"short_description"</span>: One sentence, max 12 words, describing the item
+- <span class="k">"price_display"</span>: A realistic price in <span class="s">[YOUR CURRENCY — e.g., "Vietnamese Dong, format: XX,000 ₫"]</span>
+- <span class="k">"category_tag"</span>: One word category label (e.g., "Burgers", "Drinks")
+- <span class="k">"rating"</span>: A decimal number between 4.0 and 5.0
+- <span class="k">"review_count"</span>: A realistic integer between 50 and 500
+
+Rules:
+- All text must be in English.
+- Do not use Lorem Ipsum or placeholder text.
+- Make the names feel like a real, trendy restaurant menu.
+- Return ONLY the JSON array. No explanation text before or after.</pre>
+    </div>
+
+    <p style="font-size:13px;color:#64748b;margin-top:8px;"><em>Adapt the highlighted parts in brackets to match your Capstone project. Example: replace "Vietnamese street food delivery app" with "fitness supplement store app" or "travel booking app."</em></p>
+
+    <hr style="border:none;border-top:1px solid #e2e8f0;margin:16px 0;">
+
+    <p><strong>📋 PROMPT FORMULA 2 — User Profiles (for Profile Screens, Reviews, Comments)</strong></p>
+    <p>Use this when your app shows user profiles, avatars with names, customer reviews, or any human-authored content.</p>
+
+    <div class="prompt-card">
+      <div class="prompt-title">EXACT PROMPT — Copy &amp; Paste This Into ChatGPT</div>
+      <pre><span class="p">Act as a senior UX Writer specializing in localization and global UX.</span>
+
+Generate a JSON array of <span class="n">6</span> fictional user profiles for a mobile app
+targeting users in <span class="s">[YOUR TARGET MARKET — e.g., "Vietnam and Myanmar"]</span>.
+
+Each profile must include these exact keys:
+- <span class="k">"display_name"</span>: A realistic full name from the target region (mix of cultures)
+- <span class="k">"username"</span>: A short username, lowercase, no spaces (e.g., "thandar_k")
+- <span class="k">"user_bio"</span>: A 1–2 sentence bio that feels authentic (max 20 words total)
+- <span class="k">"user_location"</span>: A city name from the target region
+- <span class="k">"join_date"</span>: A date in DD/MM/YYYY format (between 2022 and 2024)
+- <span class="k">"review_text"</span>: A 1–2 sentence positive product review (max 25 words)
+- <span class="k">"review_rating"</span>: An integer from 4 to 5
+
+Rules:
+- Names should reflect the target cultures authentically. Include both Vietnamese
+  and Myanmar names. Mix male and female names.
+- All text in English.
+- No Lorem Ipsum. No generic names like "John Smith."
+- Return ONLY the JSON array.</pre>
+    </div>
+
+    <hr style="border:none;border-top:1px solid #e2e8f0;margin:16px 0;">
+
+    <p><strong>📋 PROMPT FORMULA 3 — App UI Copy (Buttons, Taglines, Empty States)</strong></p>
+    <p>Use this for smaller text elements: CTAs, welcome messages, error messages, empty state messages, and app taglines.</p>
+
+    <div class="prompt-card">
+      <div class="prompt-title">EXACT PROMPT — Copy &amp; Paste This Into ChatGPT</div>
+      <pre><span class="p">Act as a senior UX Writer. Write concise, action-oriented UI copy
+for a fictional mobile app.</span>
+
+App type: <span class="s">[YOUR APP TYPE — e.g., "food delivery app for Vietnamese street food"]</span>
+Brand tone: <span class="s">[YOUR TONE — e.g., "friendly, energetic, casual — like talking to a friend"]</span>
+
+Generate the following UI text elements. Return as JSON:
+- <span class="k">"app_tagline"</span>: One sentence (max 8 words) that captures the app's value
+- <span class="k">"onboarding_headline"</span>: A welcoming headline for first-time users (max 6 words)
+- <span class="k">"onboarding_subtext"</span>: Supporting text under the headline (max 15 words)
+- <span class="k">"cta_primary"</span>: Primary button label (max 3 words, action verb first)
+- <span class="k">"cta_secondary"</span>: Secondary button label (max 3 words)
+- <span class="k">"empty_state_title"</span>: Title shown when the cart is empty (max 5 words)
+- <span class="k">"empty_state_body"</span>: Supporting text for empty cart (max 12 words)
+- <span class="k">"search_placeholder"</span>: Placeholder text for the search bar (max 5 words)
+- <span class="k">"error_message"</span>: A friendly, helpful error message when something fails (max 15 words)
+
+Rules:
+- All English. No Lorem Ipsum.
+- CTA labels must start with an action verb (e.g., "Order Now", "See Menu").
+- Return ONLY the JSON object.</pre>
+    </div>
+
+    <div class="alert alert-success" style="margin-top:14px;">
+      <span class="alert-icon">✨</span>
+      <div class="alert-body">
+        <strong>Pro Tip — Regenerate for Variety</strong>
+        <p>If you don't like ChatGPT's first response, click the regenerate button (🔄 circular arrows below the response) to get a fresh version. You can also type: "Regenerate with more creative/specific/local product names" to refine the output.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- STEP 3 -->
+<div class="step-box">
+  <div class="step-header">
+    <div class="step-num">3</div>
+    <h4>Auto-Filling Text with Content Reel Plugin in Figma</h4>
+    <span class="step-est">⏱ ~20 min</span>
+  </div>
+  <div class="step-body">
+    <p>Content Reel is a free Figma plugin that lets you fill multiple text layers at once with real content — including custom data you generate with ChatGPT. Instead of clicking each text layer and typing manually, you fill 20 layers in one click.</p>
+
+    <p><strong>Part A: Installing Content Reel</strong></p>
+    <ol class="click-steps">
+      <li>In Figma, click the Figma logo icon (☰) in the top-left corner of the screen.</li>
+      <li>From the dropdown menu, hover over <strong>"Plugins"</strong>. A submenu appears.</li>
+      <li>Click <strong>"Find more plugins..."</strong> — this opens the Figma Community plugins browser inside the app.</li>
+      <li>In the search bar of the plugins browser, type: <strong>Content Reel</strong>. Press Enter.</li>
+      <li>You should see "Content Reel" as the first result, made by Figma. Click on it.</li>
+      <li>Click the blue <strong>"Install"</strong> button on the right side. Wait 3–5 seconds. You should see a green checkmark and "Installed" appear.</li>
+      <li>Close the plugins browser (click the X in the top right of the plugin panel, or press Escape).</li>
+    </ol>
+
+    <hr style="border:none;border-top:1px solid #e2e8f0;margin:16px 0;">
+
+    <p><strong>Part B: Creating a Custom Dataset from Your ChatGPT Output</strong></p>
+    <ol class="click-steps">
+      <li>Open the Content Reel plugin: Click the Figma logo → Plugins → Content Reel (it should now appear in your recent plugins list).</li>
+      <li>The Content Reel panel opens on the right side of your screen. You will see default datasets like "Full Names," "Job Titles," "Email Addresses."</li>
+      <li>Scroll down in the Content Reel panel and click the <strong>"+ Create"</strong> button (or look for "New Dataset" / the "+" icon). The exact label may vary by version.</li>
+      <li>A text input appears. In the <strong>"Dataset Name"</strong> field, type a descriptive name: e.g., <code>food_items_item_name</code>.</li>
+      <li>In the large text area below the name, you will paste your content. Go back to your ChatGPT response and copy just the <code>item_name</code> values — one per line. For example:
+        <div class="code-block" style="margin:8px 0;"><span class="code-label">Paste Format</span><pre>Crispy Banh Mi Burger
+Hanoi Egg Coffee Latte
+Spicy Bun Bo Hue
+Saigon Grilled Pork Bowl
+Pho Ga Royal
+Lotus Tea Affogato
+Banh Xeo Street Crepe
+Cao Lau Classic</pre></div>
+        One value per line. No JSON brackets, no quotes, no commas — just the plain text values.
+      </li>
+      <li>Click <strong>"Save"</strong> or <strong>"Create Dataset"</strong>. Your custom dataset is now saved in Content Reel.</li>
+      <li>Repeat Steps 3–6 to create separate datasets for: <code>food_items_price_display</code>, <code>food_items_short_description</code>, and <code>user_profiles_display_name</code>.</li>
+    </ol>
+
+    <hr style="border:none;border-top:1px solid #e2e8f0;margin:16px 0;">
+
+    <p><strong>Part C: Applying Your Data to Figma Layers</strong></p>
+    <ol class="click-steps">
+      <li>On your canvas, locate the text layers you want to fill. For example: all <code>card/product__item_name</code> text layers across your home feed screen.</li>
+      <li>Click the first text layer. Then hold <strong>Shift</strong> and click each additional text layer of the same type. You should see multiple layers highlighted in the Layers panel on the left.</li>
+      <li>In the Content Reel panel on the right, find your custom dataset (e.g., <code>food_items_item_name</code>). Click it to select it.</li>
+      <li>Click the <strong>"Apply"</strong> button (it may show as a play button ▶ or an "Apply to Selection" label). Look for it in the bottom area of the Content Reel panel.</li>
+      <li>Watch your selected text layers on canvas change to your real product names automatically. Each layer gets a different item from your list.</li>
+      <li>If a layer shows the wrong text (e.g., a product name appears in a price field), click that specific layer → in Content Reel, select the correct dataset → click Apply again.</li>
+      <li>Repeat for all text categories: <code>price_display</code>, <code>short_description</code>, <code>display_name</code>, etc.</li>
+      <li>When finished, press <strong>Escape</strong> to deselect. Review your screens — all text should now be realistic English content, not Lorem Ipsum.</li>
+    </ol>
+
+    <div class="alert alert-warn" style="margin-top:12px;">
+      <span class="alert-icon">⚠️</span>
+      <div class="alert-body">
+        <strong>Troubleshooting: "Content Reel Apply button is greyed out"</strong>
+        <p>This happens when no text layers are selected when you try to apply. Make sure you click on a text layer first (it should show the text cursor or a blue selection border), then click Apply in Content Reel.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- STEP 4 -->
+<div class="step-box">
+  <div class="step-header">
+    <div class="step-num">4</div>
+    <h4>Generating Free Visuals — Icons &amp; Product Images with Recraft.ai</h4>
+    <span class="step-est">⏱ ~30 min</span>
+  </div>
+  <div class="step-body">
+    <p>Every UI needs images: product photos, icons, hero banners, avatar placeholders. You will generate these for free using Recraft.ai (primary) or Leonardo.ai (backup). Both use text prompts — English descriptions of what image you want.</p>
+
+    <p><strong>Part A: Setting Up Recraft.ai (Free Account)</strong></p>
+    <ol class="click-steps">
+      <li>Open a browser. Go to <strong>recraft.ai</strong>.</li>
+      <li>Click <strong>"Get Started for Free"</strong> or <strong>"Sign Up."</strong></li>
+      <li>Sign up with your Google account or email. This takes about 30 seconds.</li>
+      <li>You will be taken to the Recraft dashboard. You have approximately <strong>30 free generations per day</strong>. Use them wisely.</li>
+      <li>In the top toolbar, you will see style options. For UI icons and product images, select <strong>"Vector Illustration"</strong> or <strong>"Flat Design."</strong> For product photos, select <strong>"Realistic Image."</strong></li>
+    </ol>
+
+    <hr style="border:none;border-top:1px solid #e2e8f0;margin:16px 0;">
+
+    <p><strong>Part B: Generating Flat Vector Icons (for navigation, UI elements)</strong></p>
+
+    <div class="prompt-card">
+      <div class="prompt-title">ICON PROMPT FORMULA — Recraft.ai</div>
+      <pre><span class="p">Style setting in Recraft: Select "Vector Illustration" → "Flat Design"</span>
+
+Prompt formula:
+<span class="s">A single flat vector icon of a [OBJECT], minimal style,
+clean lines, [YOUR BRAND COLOR, e.g., "coral orange"] on white background,
+no shadows, no gradients, icon design, app UI style</span>
+
+Examples:
+• "A single flat vector icon of a burger, minimal style, clean lines,
+  warm orange on white background, no shadows, no gradients, app UI style"
+
+• "A single flat vector icon of a coffee cup with steam, minimal style,
+  teal color, white background, no gradients, no shadows, icon design"
+
+• "A single flat vector icon of a shopping cart, minimal style,
+  indigo blue on white background, no shadows, icon design, app UI style"</pre>
+    </div>
+
+    <p style="font-size:13px;color:#64748b;margin:10px 0 14px;"><em>💡 Generate one icon at a time. Trying to generate "5 icons in one image" usually produces poor results in free tools. Generate them individually and download each separately.</em></p>
+
+    <p><strong>Part C: Generating Product Hero Images (for product detail screens)</strong></p>
+
+    <div class="prompt-card">
+      <div class="prompt-title">PRODUCT IMAGE PROMPT FORMULA — Recraft.ai</div>
+      <pre><span class="p">Style setting in Recraft: Select "Realistic Image" → "Product Photography"
+(or "Digital Illustration" for a more stylized look)</span>
+
+Prompt formula:
+<span class="s">[PRODUCT NAME], food photography style, top-down flat lay,
+on [SURFACE e.g., "wooden table" / "white ceramic plate"],
+soft natural lighting, clean and minimal background,
+high quality, appetizing, mobile app product photo style</span>
+
+Examples:
+• "Vietnamese pho soup bowl, food photography style, top-down flat lay,
+  on white ceramic, soft natural lighting, clean background, mobile app
+  product photo style, appetizing"
+
+• "Iced Vietnamese coffee with condensed milk, food photography, side angle,
+  glass cup, wooden table background, warm golden hour lighting,
+  mobile app product image"
+
+• "Banh mi sandwich cut in half showing filling, food photography,
+  45-degree angle, white marble background, clean soft lighting,
+  mobile app product photo"</pre>
+    </div>
+
+    <hr style="border:none;border-top:1px solid #e2e8f0;margin:16px 0;">
+
+    <p><strong>Part D: Downloading and Importing into Figma</strong></p>
+    <ol class="click-steps">
+      <li>After generating an image you like in Recraft.ai, hover over it with your mouse. A download icon (⬇) should appear in the top-right corner of the image.</li>
+      <li>Click the download icon. For icons, choose <strong>SVG format</strong> (scalable, no quality loss when resized). For product photos, choose <strong>PNG format</strong>.</li>
+      <li>Save the file to your computer in a folder named "Session3_Assets."</li>
+      <li>Go back to Figma. Click anywhere on the canvas to make sure no layer is selected.</li>
+      <li>Press <strong>Ctrl+Shift+K</strong> (Windows) / <strong>Cmd+Shift+K</strong> (Mac) to open Figma's "Place Image" dialog. OR drag the image file directly from your computer's file manager into the Figma canvas.</li>
+      <li>Click once on the canvas (or on a specific frame/layer) to place the image.</li>
+      <li>Resize the image by dragging its corners while holding <strong>Shift</strong> to constrain proportions.</li>
+      <li>In the Layers panel, rename this image layer immediately: e.g., <code>card/product__image</code> or <code>hero/banner_image</code>.</li>
+      <li>If you need to put the image inside a specific shape (like a rounded rectangle card), use the "Fill" approach: Draw the shape first (rectangle with rounded corners) → Select the shape → In the right panel under "Fill," click the color swatch → Click the image icon in the fill options → Choose your downloaded image file.</li>
+    </ol>
+
+    <div class="alert alert-info" style="margin-top:14px;">
+      <span class="alert-icon">🔄</span>
+      <div class="alert-body">
+        <strong>Leonardo.ai — Backup Option (Same Workflow)</strong>
+        <p>If Recraft.ai is slow or you've used your free generations, go to <strong>app.leonardo.ai</strong>. Sign up free (you get ~150 tokens/day). The process is nearly identical: type your prompt in the text box, choose a style preset (try "Illustration" or "Photography"), click "Generate," then download. Bring the file into Figma using the same steps above.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- TOOL COMPARISON TABLE -->
+<div class="card" style="margin-top:28px;">
+  <div class="card-header">
+    <span>⚖️</span>
+    <h3>Free vs. Paid Tools — Quick Reference</h3>
+    <span class="badge badge-sky">Reference</span>
+  </div>
+  <p style="font-size:13px;color:#64748b;margin-bottom:14px;">Industry professionals use paid tools. For this course and your Capstone, free tools are sufficient and required.</p>
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Task</th>
+        <th class="paid-col">💰 Industry (Paid)</th>
+        <th class="free-col">🆓 Course Required (Free)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Text / AI Content Generation</td>
+        <td class="paid-col">ChatGPT Plus (GPT-4o) ~$20/month</td>
+        <td class="free-col"><strong>ChatGPT Free</strong> (chatgpt.com)</td>
+      </tr>
+      <tr>
+        <td>Photorealistic Image Generation</td>
+        <td class="paid-col">Midjourney ~$10–30/month</td>
+        <td class="free-col"><strong>Recraft.ai</strong> or <strong>Leonardo.ai</strong> (free tier)</td>
+      </tr>
+      <tr>
+        <td>Commercially-Safe Image Gen</td>
+        <td class="paid-col">Adobe Firefly (CC subscription)</td>
+        <td class="free-col"><strong>Recraft.ai</strong> (free tier, non-commercial use)</td>
+      </tr>
+      <tr>
+        <td>Auto-fill UI with Real Content</td>
+        <td class="paid-col">Craft by InVision (paid)</td>
+        <td class="free-col"><strong>Content Reel</strong> (free Figma plugin)</td>
+      </tr>
+      <tr>
+        <td>Design Tool</td>
+        <td class="paid-col">Figma Organization (~$45/mo/editor)</td>
+        <td class="free-col"><strong>Figma Free</strong> (figma.com)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ── PART 3: HOMEWORK ── -->
+<div class="section-divider" id="b3" style="background:linear-gradient(90deg,#991b1b,#b91c1c);margin-top:28px;">
+  <span class="sd-icon">🏁</span>
+  <div>
+    <h2>PART 3: Homework — Final Capstone Kickoff</h2>
+    <p>4 Hours · Team Assignment · This is the official start of your Final Group Project</p>
+  </div>
+</div>
+
+<div class="hw-box">
+  <div class="hw-tag">📣 Official Capstone Launch</div>
+  <h3>HOMEWORK: Complete 3 <span>Hi-Fi Screens</span> for Your Final Project</h3>
+  <p>This is not a practice exercise. This is the real beginning of your Final Capstone Project — the work you do tonight will become part of your final submission. Treat it with professional seriousness.</p>
+
+  <div class="hw-section-title">⏱ Time Budget (4 Hours Total)</div>
+  <ul>
+    <li><strong>Hour 1:</strong> Team sync — agree on the 3 screens, assign roles, confirm your app concept and target user.</li>
+    <li><strong>Hour 2:</strong> Generate all text content with ChatGPT (all 3 Prompt Formulas from Part 2). Collect into a shared document.</li>
+    <li><strong>Hour 3:</strong> Generate all image assets with Recraft.ai / Leonardo.ai. Import into Figma. Apply text with Content Reel.</li>
+    <li><strong>Hour 4:</strong> Polish and review. Check layer naming. Run the checklist below. Fix anything that fails.</li>
+  </ul>
+
+  <div class="hw-section-title">📱 Required Deliverables</div>
+  <ul>
+    <li>3 complete, 100% Hi-Fidelity Figma screens (no placeholders, no empty states unless the empty state itself is designed).</li>
+    <li>Each screen must be a phone-sized frame (390 × 844 px recommended).</li>
+    <li>All text must be realistic English generated by ChatGPT — no Lorem Ipsum, no "Sample Text," no generic filler.</li>
+    <li>All image assets (product images, icons, banners) must be generated using Recraft.ai or Leonardo.ai (free tier). Screenshots from Google are NOT accepted.</li>
+    <li>All layers must be named using JSON-style Developer's Eye naming convention.</li>
+    <li>Submit by sharing the Figma file link (set sharing to "Anyone with the link can view") in the class submission channel before the next session starts.</li>
+  </ul>
+
+  <div class="hw-section-title">👥 Suggested Role Division</div>
+  <ul>
+    <li><strong>Content Writer:</strong> Runs ChatGPT prompts, collects and organizes all text content, inputs data into Content Reel datasets.</li>
+    <li><strong>Visual Generator:</strong> Runs Recraft.ai / Leonardo.ai prompts, downloads and organizes all image assets, imports into Figma.</li>
+    <li><strong>Layout Builder:</strong> Assembles components in Figma frames, applies content from teammates, maintains layer naming standards.</li>
+    <li><em>(Roles can overlap in smaller teams. Every member must contribute to at least one area.)</em></li>
+  </ul>
+</div>
+
+
+<!-- SCORING TABLE -->
+<div class="card" style="margin-top:4px;">
+  <div class="card-header">
+    <span>🎯</span>
+    <h3>Homework Scoring Criteria</h3>
+    <span class="badge badge-red">Grading Rubric</span>
+  </div>
+
+  <div class="alert alert-danger" style="margin-bottom:16px;">
+    <span class="alert-icon">⛔</span>
+    <div class="alert-body">
+      <strong>Fatal Deductions — These will result in automatic -40 points each</strong>
+      <p>A Fatal Deduction means you lose 40 points regardless of how good the rest of your design is. These are non-negotiable, professional-standard requirements.</p>
+    </div>
+  </div>
+
+  <table class="score-table">
+    <thead>
+      <tr>
+        <th style="width:40%">Criterion</th>
+        <th style="width:20%">Points Impact</th>
+        <th>What the Evaluator Looks For</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="fatal">
+        <td><strong>⛔ Lorem Ipsum Found Anywhere</strong></td>
+        <td><span class="score-fatal">-40 FATAL</span></td>
+        <td>Evaluator will Ctrl+F / Cmd+F inside Figma for "lorem," "ipsum," "dolor," "consectetur." Any match = -40 instantly.</td>
+      </tr>
+      <tr class="fatal">
+        <td><strong>⛔ Sensitive / Private Data Exposed in Prompts</strong></td>
+        <td><span class="score-fatal">-40 FATAL</span></td>
+        <td>Team must submit their ChatGPT prompt history. Evaluator checks that no real personal data, real business data, or private client information was used. Using fictional data is required.</td>
+      </tr>
+      <tr class="warn-row">
+        <td><strong>⚠️ Layers Not Named with JSON/Developer's Eye Logic</strong></td>
+        <td><span class="score-warn">-20 Points</span></td>
+        <td>Evaluator opens the Layers panel. If more than 20% of layers are named "Frame 1," "Rectangle 3," "Group 7," or any auto-generated name → -20 points.</td>
+      </tr>
+      <tr class="warn-row">
+        <td><strong>⚠️ Images Sourced from Google / Not AI-Generated</strong></td>
+        <td><span class="score-warn">-15 Points</span></td>
+        <td>Evaluator checks image metadata or asks team to show their Recraft.ai / Leonardo.ai generation history. Google image results are identifiable by their resolution and copyright watermarks.</td>
+      </tr>
+      <tr class="warn-row">
+        <td><strong>⚠️ Text Not in English</strong></td>
+        <td><span class="score-warn">-10 Points</span></td>
+        <td>All UI text in the 3 core screens must be in English for Global Context compliance. (Burmese or Vietnamese text may be added as a bonus localization layer, but the English layer must be present.)</td>
+      </tr>
+      <tr class="warn-row">
+        <td><strong>⚠️ Fewer Than 3 Screens Completed</strong></td>
+        <td><span class="score-warn">-25 Points per missing screen</span></td>
+        <td>Each of the 3 required screens must be 100% Hi-Fi — all text filled, all images placed, all components from your library used (not drawn from scratch).</td>
+      </tr>
+      <tr class="good">
+        <td><strong>✅ Bonus: Localization Layer Added</strong></td>
+        <td><span class="score-good">+10 Bonus</span></td>
+        <td>Team creates a duplicate version of one screen with Vietnamese or Burmese text (using ChatGPT to translate the English content). This demonstrates global context awareness.</td>
+      </tr>
+      <tr class="good">
+        <td><strong>✅ Bonus: Content Uses Culturally-Specific Data</strong></td>
+        <td><span class="score-good">+5 Bonus</span></td>
+        <td>Product names, user names, cities, and prices reflect the target culture (Vietnamese/Myanmar) rather than generic Western names and USD prices.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- PRE-SUBMISSION CHECKLIST -->
+<div class="card" style="margin-top:24px;">
+  <div class="card-header">
+    <span>☑️</span>
+    <h3>Pre-Submission Checklist — Complete Before Submitting</h3>
+    <span class="badge badge-emerald">Self-Check</span>
+  </div>
+  <p style="font-size:14px;color:#475569;margin-bottom:16px;">Go through every item on this checklist as a team before you submit your Figma link. Each checkmark prevents losing points.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <div class="checkpoint">
+      <div class="checkpoint-title">📄 Content Check</div>
+      <ul>
+        <li>☐ No Lorem ipsum text anywhere in the file</li>
+        <li>☐ All product/item names are realistic English</li>
+        <li>☐ All prices use the correct currency format</li>
+        <li>☐ All user names feel authentic (not "John Doe")</li>
+        <li>☐ Button labels start with action verbs</li>
+        <li>☐ Error messages and empty states are designed</li>
+      </ul>
+    </div>
+    <div class="checkpoint">
+      <div class="checkpoint-title">🗂️ Layer Structure Check</div>
+      <ul>
+        <li>☐ All frames named as <code>screen/screen_name</code></li>
+        <li>☐ All component containers named as <code>card/name</code></li>
+        <li>☐ All text layers named with JSON key names</li>
+        <li>☐ All image layers named with <code>__image</code> suffix</li>
+        <li>☐ All button layers named with <code>btn_action</code> pattern</li>
+        <li>☐ No layers named "Rectangle N" or "Frame N"</li>
+      </ul>
+    </div>
+    <div class="checkpoint">
+      <div class="checkpoint-title">🖼️ Visual Assets Check</div>
+      <ul>
+        <li>☐ All images generated on Recraft.ai or Leonardo.ai</li>
+        <li>☐ Icons downloaded as SVG (not PNG screenshots)</li>
+        <li>☐ Product images placed inside proper image containers</li>
+        <li>☐ No images stretched or distorted (hold Shift to resize)</li>
+        <li>☐ Image generation history saved (screenshot for submission)</li>
+      </ul>
+    </div>
+    <div class="checkpoint">
+      <div class="checkpoint-title">🔐 Security &amp; Ethics Check</div>
+      <ul>
+        <li>☐ All ChatGPT prompts used fictional data only</li>
+        <li>☐ No real client names were used in any prompt</li>
+        <li>☐ No real business data was submitted to any AI tool</li>
+        <li>☐ ChatGPT prompt history saved (screenshot for submission)</li>
+        <li>☐ Figma file shared as "Anyone with link can view"</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<!-- ── REFERENCES ── -->
+<hr class="soft">
+<div class="card" id="refs">
+  <div class="card-header">
+    <span>📚</span>
+    <h3>References &amp; Further Reading</h3>
+    <span class="badge badge-sky">Academic &amp; Professional</span>
+  </div>
+
+  <ul style="padding-left:20px;font-size:14px;color:#334155;">
+    <li style="margin-bottom:12px;">
+      <strong>Nielsen Norman Group — AI in UX Writing</strong><br>
+      <a href="https://www.nngroup.com/articles/ai-generated-content-ux/" style="color:var(--accent-a);">nngroup.com/articles/ai-generated-content-ux/</a><br>
+      <span style="color:#64748b;font-size:13px;">Covers how AI-generated content affects usability, user trust, and the role of human UX Writers in AI-assisted workflows.</span>
+    </li>
+    <li style="margin-bottom:12px;">
+      <strong>Nielsen Norman Group — UX Writing Study Guide</strong><br>
+      <a href="https://www.nngroup.com/articles/ux-writing/" style="color:var(--accent-a);">nngroup.com/articles/ux-writing/</a><br>
+      <span style="color:#64748b;font-size:13px;">Foundational reading on what UX Writing is, how it differs from copywriting, and why it matters for product quality.</span>
+    </li>
+    <li style="margin-bottom:12px;">
+      <strong>Nielsen Norman Group — Placeholders in Form Fields Are Harmful</strong><br>
+      <a href="https://www.nngroup.com/articles/form-design-placeholders/" style="color:var(--accent-a);">nngroup.com/articles/form-design-placeholders/</a><br>
+      <span style="color:#64748b;font-size:13px;">Directly relevant to the Lorem Ipsum discussion — explains why placeholder text patterns damage usability.</span>
+    </li>
+    <li style="margin-bottom:12px;">
+      <strong>Figma — Content Reel Plugin Documentation</strong><br>
+      <a href="https://www.figma.com/community/plugin/731627216655469013/content-reel" style="color:var(--accent-a);">figma.com/community/plugin/731627216655469013/content-reel</a><br>
+      <span style="color:#64748b;font-size:13px;">Official Figma Community page for the Content Reel plugin. Includes user guide, examples, and changelog.</span>
+    </li>
+    <li style="margin-bottom:12px;">
+      <strong>Recraft.ai — Getting Started</strong><br>
+      <a href="https://www.recraft.ai" style="color:var(--accent-a);">recraft.ai</a><br>
+      <span style="color:#64748b;font-size:13px;">Free AI image generation tool with vector illustration and flat design styles particularly useful for UI assets.</span>
+    </li>
+    <li style="margin-bottom:12px;">
+      <strong>Leonardo.ai — Image Generation Platform</strong><br>
+      <a href="https://app.leonardo.ai" style="color:var(--accent-a);">app.leonardo.ai</a><br>
+      <span style="color:#64748b;font-size:13px;">Free tier AI image generation backup tool. 150 tokens/day free. Particularly strong for product photography styles.</span>
+    </li>
+    <li style="margin-bottom:12px;">
+      <strong>Google — Material Design: Writing Guidelines</strong><br>
+      <a href="https://m3.material.io/foundations/content-design/writing" style="color:var(--accent-a);">m3.material.io/foundations/content-design/writing</a><br>
+      <span style="color:#64748b;font-size:13px;">Industry-standard writing guidelines used by Google's design system — excellent reference for button labels, error messages, and empty states.</span>
+    </li>
+    <li style="margin-bottom:0;">
+      <strong>Apple — Human Interface Guidelines: Writing</strong><br>
+      <a href="https://developer.apple.com/design/human-interface-guidelines/writing" style="color:var(--accent-a);">developer.apple.com/design/human-interface-guidelines/writing</a><br>
+      <span style="color:#64748b;font-size:13px;">Apple's official writing guidelines for iOS apps — covers voice and tone, terminology, and localization principles.</span>
+    </li>
+  </ul>
+</div>
+
+
+<!-- END MATTER -->
+<div style="background:linear-gradient(135deg,#1e1b4b,#1e3a5f);border-radius:14px;padding:24px 28px;margin-top:28px;color:#e2e8f0;text-align:center;">
+  <p style="font-size:13px;color:#94a3b8;margin-bottom:8px;">AI-Driven UI Foundations · Session 3 of 8</p>
+  <p style="font-size:15px;font-weight:700;margin-bottom:6px;">Next Session Preview</p>
+  <p style="font-size:14px;color:#cbd5e1;">Session 4 will cover <strong>Responsive Design &amp; Auto Layout in Figma</strong> — how to make your Capstone screens adapt to different screen sizes, and how to use Figma's Auto Layout feature to build flexible, production-ready components.</p>
+  <p style="font-size:13px;color:#64748b;margin-top:12px;">Before Session 4: Make sure your Capstone Figma file is shared and your team has submitted the link.</p>
+</div>
+
+</div><!-- /page -->
+
+<div class="doc-footer">
+  <p>Session 3: AI UX Writing &amp; Global Context · AI-Driven UI Foundations College Course</p>
+  <p style="margin-top:4px;">Materials prepared for international students (Myanmar cohort) studying in Vietnam · All practice uses free, accessible tools only</p>
+  <p style="margin-top:8px;"><a href="https://www.nngroup.com/articles/ai-generated-content-ux/">Nielsen Norman Group: AI in UX</a> · <a href="https://www.figma.com/community/plugin/731627216655469013/content-reel">Content Reel Plugin</a> · <a href="https://recraft.ai">Recraft.ai</a> · <a href="https://app.leonardo.ai">Leonardo.ai</a></p>
+</div>
+
+</body>
+</html>
